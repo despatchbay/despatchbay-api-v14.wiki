@@ -14,7 +14,7 @@ To use the Despatch Bay API, write a client program in a language of your choice
 
 ## Services
 
-* [Account Service](../Account-Service)
-* [Addressing Service](../Addressing-Service)
-* [Shipping Service](../Shipping-Service)
-* [Tracking Service](../Tracking-Service)
+* [Account Service](Account-Service)
+* [Addressing Service](Addressing-Service)
+* [Shipping Service](Shipping-Service)
+* [Tracking Service](Tracking-Service)
