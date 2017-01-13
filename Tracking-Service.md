@@ -1,3 +1,4 @@
 http://api.despatchbay.com/soap/v14/tracking?wsdl
 
-The Tracking Service returns tracking data for a parcel (parcels are identified by tracking number)
+The Tracking Service returns tracking information for parcels (parcels are identified by tracking number)
+
