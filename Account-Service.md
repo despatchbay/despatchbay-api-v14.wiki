@@ -14,15 +14,15 @@ The `GetAccount` method returns account information, including the account balan
 ```wsdl
 <message name="GetAccountRequest"/>
 <message name="GetAccountResponse">
-<part name="return" type="tns:AccountType"/>
+  <part name="return" type="tns:AccountType"/>
 </message>
 
 ...
 
 <operation name="GetAccount">
-<documentation>Returns your account information</documentation>
-<input message="tns:GetAccountRequest"/>
-<output message="tns:GetAccountResponse"/>
+  <documentation>Returns your account information</documentation>
+  <input message="tns:GetAccountRequest"/>
+  <output message="tns:GetAccountResponse"/>
 </operation>
 ```
 
@@ -37,17 +37,17 @@ The `GetAccountBalance` method returns the account balance for the currently aut
 ```wsdl
 <message name="GetAccountBalanceRequest"/>
 <message name="GetAccountBalanceResponse">
-<part name="return" type="tns:AccountBalanceType"/>
+  <part name="return" type="tns:AccountBalanceType"/>
 </message>
 
 ...
 
 <operation name="GetAccountBalance">
-<documentation>
-Returns your current account balance and available balance
-</documentation>
-<input message="tns:GetAccountBalanceRequest"/>
-<output message="tns:GetAccountBalanceResponse"/>
+  <documentation>
+    Returns your current account balance and available balance
+  </documentation>
+  <input message="tns:GetAccountBalanceRequest"/>
+  <output message="tns:GetAccountBalanceResponse"/>
 </operation>
 ```
 
@@ -63,11 +63,11 @@ Returns your current account balance and available balance
 ### AccountType
 ```wsdl
 <xsd:complexType name="AccountType">
-<xsd:all>
-<xsd:element name="AccountID" type="xsd:int"/>
-<xsd:element name="AccountName" type="xsd:string"/>
-<xsd:element name="AccountBalance" type="tns:AccountBalanceType"/>
-</xsd:all>
+  <xsd:all>
+    <xsd:element name="AccountID" type="xsd:int"/>
+    <xsd:element name="AccountName" type="xsd:string"/>
+    <xsd:element name="AccountBalance" type="tns:AccountBalanceType"/>
+  </xsd:all>
 </xsd:complexType>
 ```
 
@@ -80,10 +80,10 @@ Returns your current account balance and available balance
 ### AccountBalanceType
 ```wsdl
 <xsd:complexType name="AccountBalanceType">
-<xsd:all>
-<xsd:element name="Balance" type="xsd:float"/>
-<xsd:element name="AvailableBalance" type="xsd:float"/>
-</xsd:all>
+  <xsd:all>
+    <xsd:element name="Balance" type="xsd:float"/>
+    <xsd:element name="AvailableBalance" type="xsd:float"/>
+  </xsd:all>
 </xsd:complexType>
 ```
 
