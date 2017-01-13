@@ -280,8 +280,7 @@ The `SenderAddress` object represents a sender's address
 | `SenderAddressID`    | Integer                     | The ID of a registered collection address
 
 > **Note:** `SenderAddress` and `SenderAddressID` are mutually exclusive.<br> 
-> Setting a `SenderAddressID` will override any values of `SenderAddress`.<br> 
-> It is necessary only to send one or the other.
+> Setting a `SenderAddressID` and a `SenderAddress` will result in an error.
 
 ### ShipmentRequestType
 
