@@ -27,3 +27,78 @@ The `GetTracking` method returns tracking information for a parcel
 </operation>
 ````
 
+| Input                   | Output                                    |
+| ----------------------- | ----------------------------------------- |
+| (String) TrackingNumber | [TrackingReturnType](#trackingreturntype) |
+
+## Types
+
+* [TrackingCodeType](#trackingcodetype)
+* [ArrayOfTrackingCodeType](#arrayoftrackingcodetype)
+* [TrackingType](#trackingtype)
+* [TrackingReturnType](#trackingreturntype)
+
+### TrackingCodeType
+
+````wsdl
+<xsd:complexType name="TrackingCodeType">
+<xsd:all>
+<xsd:element name="Code" type="xsd:int"/>
+<xsd:element name="Description" type="xsd:string"/>
+</xsd:all>
+</xsd:complexType>
+````
+
+### ArrayOfTrackingCodeType
+
+````wsdl
+<xsd:complexType name="ArrayOfTrackingCodeType">
+<xsd:complexContent>
+<xsd:restriction base="SOAP-ENC:Array">
+<xsd:attribute ref="SOAP-ENC:arrayType" wsdl:arrayType="tns:TrackingCodeType[]"/>
+</xsd:restriction>
+</xsd:complexContent>
+</xsd:complexType>
+````
+
+### TrackingType
+
+````wsdl
+<xsd:complexType name="TrackingType">
+<xsd:all>
+<xsd:element name="Date" type="xsd:string"/>
+<xsd:element name="Time" type="xsd:string"/>
+<xsd:element name="Code" type="xsd:string"/>
+<xsd:element name="Description" type="xsd:string"/>
+<xsd:element name="Location" type="xsd:string"/>
+<xsd:element name="Signatory" type="xsd:string"/>
+</xsd:all>
+</xsd:complexType>
+````
+
+### ArrayOfTrackingType
+
+````wsdl
+<xsd:complexType name="ArrayOfTrackingType">
+<xsd:complexContent>
+<xsd:restriction base="SOAP-ENC:Array">
+<xsd:attribute ref="SOAP-ENC:arrayType" wsdl:arrayType="tns:TrackingType[]"/>
+</xsd:restriction>
+</xsd:complexContent>
+</xsd:complexType>
+````
+
+### TrackingReturnType
+
+````wsdl
+<xsd:complexType name="TrackingReturnType">
+<xsd:all>
+<xsd:element name="CourierName" type="xsd:string"/>
+<xsd:element name="CourierID" type="xsd:int"/>
+<xsd:element name="ServiceName" type="xsd:string"/>
+<xsd:element name="ServiceID" type="xsd:int"/>
+<xsd:element name="TrackingType" type="xsd:string"/>
+<xsd:element name="TrackingHistory" type="tns:ArrayOfTrackingType"/>
+</xsd:all>
+</xsd:complexType>
+````
