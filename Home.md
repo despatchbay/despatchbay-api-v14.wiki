@@ -14,7 +14,7 @@ Example using the native PHP SoapClient
 ```php
 $apiuser = 'YOUR_API_USER';
 $apikey = 'YOUR_API_KEY';
-$soapUrl = "https://despatchbay.com/api/soap/v14/shipping?wsdl";
+$soapUrl = "https://api.despatchbay.com/soap/v14/shipping?wsdl";
 $soapOptions = array ('login' => $apiuser,'password' => $apikey);
 $client = new SoapClient($soapUrl, $soapOptions);
 ```
