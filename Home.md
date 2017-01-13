@@ -1,16 +1,31 @@
 # Despatch Bay SOAP API v14 #
 
-> This is a technical document. The information provided in this document is aimed at software developers who are familiar with SOAP web services.
+To access and manage your Despatch Bay (www.despatchbay.com) account using the Despatch Bay API, you build a client application that connects to one or more of the provided web services. While each service can be used independently, most real-world scenarios require that a client application uses multiple services.
 
-To access and manage your Despatch Bay account using the Despatch Bay API, you build a client application that connects to one or more of the provided web services. While each service can be used independently, most real-world scenarios require that a client application uses multiple services.
+The core messaging technology for the Despatch Bay API is [SOAP](https://en.wikipedia.org/wiki/SOAP), which is an XML and HTTP-based protocol supported by most programming languages and frameworks. 
 
-The core messaging technology for the Despatch Bay API is [SOAP](https://en.wikipedia.org/wiki/SOAP), which is an XML- and HTTP-based protocol supported by most programming languages and frameworks. 
-
+## Authentication
 The web services are secured by means of [HTTP Basic Authentication](https://en.wikipedia.org/wiki/Basic_access_authentication). 
 
-Since the Despatch Bay API is a collection of SOAP web services, there is nothing that you need to install in order to begin working with it. The only software necessary is SOAP client library for your chosen language or framework. For example, if you intend to write your client programs in Java, you will need to install Java and also a SOAP toolkit such as Axis. Many languages have built in support for consuming SOAP web services meaning that no additional libraries are necessary.
+Within the Despatch Bay API settings control panel it is possible to generate one or more sets of API credentials. A single set of API credentials consists of two tokens, an `apiuser` and an `apikey`. These tokens must be used as the values of `login` and `password` respectively when authenticating against the API. 
 
-To use the Despatch Bay API, write a client program in a language of your choice. Develop your client program to send a request to one of the Despatch Bay Web Services, such as Addressing or Shipping. The relevant service will process the request and send back a response, which your client program will then process.
+Example using the native PHP SoapClient
+
+```php
+$apiuser = 'YOUR_API_USER';
+$apikey = 'YOUR_API_KEY';
+$soapUrl = "https://despatchbay.com/api/soap/v14/shipping?wsdl";
+$soapOptions = array ('login' => $apiuser,'password' => $apikey);
+$client = new SoapClient($soapUrl, $soapOptions);
+```
+
+For more details on how to use HTTP Basic Authentication you should consult the documentation for your chosen SOAP client.
+
+## DateTime Format and Time Zone
+
+Despatch Bay uses the [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) combined format for dateTime stamps being submitted to and returned from the API. Please be sure to submit all dateTime values as `yyyy-mm-dd hh:mm:ss` (24 hour notation). Example - `2016-11-29 23:59:59`
+
+The time zone represented in all API responses is `Europe/London`. We ask that you make any time zone conversions before submitting DateTime data to the Despatch Bay API.
 
 ## Services
 
