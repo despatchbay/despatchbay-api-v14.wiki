@@ -16,20 +16,20 @@ The `GetAvailableServices` method returns a list of shipping services which are 
 
 ```wsdl
 <message name="GetAvailableServicesRequest">
-<part name="Shipment" type="tns:ShipmentRequestType"/>
+  <part name="Shipment" type="tns:ShipmentRequestType"/>
 </message>
 <message name="GetAvailableServicesResponse">
-<part name="return" type="tns:ArrayOfServiceType"/>
+  <part name="return" type="tns:ArrayOfServiceType"/>
 </message>
 
 ...
 
 <operation name="GetAvailableServices">
-<documentation>
-Returns all available courier services for a specific recipient address
-</documentation>
-<input message="tns:GetAvailableServicesRequest"/>
-<output message="tns:GetAvailableServicesResponse"/>
+  <documentation>
+    Returns all available courier services for a specific recipient address
+  </documentation>
+  <input message="tns:GetAvailableServicesRequest"/>
+  <output message="tns:GetAvailableServicesResponse"/>
 </operation>
 ```
 
@@ -43,21 +43,21 @@ The `GetAvailableCollectionDates` method lists the possible collection dates for
 
 ```wsdl
 <message name="GetAvailableCollectionDatesRequest">
-<part name="SenderAddress" type="tns:SenderAddressType"/>
-<part name="CourierID" type="xsd:int"/>
+  <part name="SenderAddress" type="tns:SenderAddressType"/>
+  <part name="CourierID" type="xsd:int"/>
 </message>
 <message name="GetAvailableCollectionDatesResponse">
-<part name="return" type="tns:ArrayOfCollectionDateType"/>
+  <part name="return" type="tns:ArrayOfCollectionDateType"/>
 </message>
 
 ...
 
 <operation name="GetAvailableCollectionDates">
-<documentation>
-Returns all available collection dates for a specific sender address and courier
-</documentation>
-<input message="tns:GetAvailableCollectionDatesRequest"/>
-<output message="tns:GetAvailableCollectionDatesResponse"/>
+  <documentation>
+    Returns all available collection dates for a specific sender address and courier
+  </documentation>
+  <input message="tns:GetAvailableCollectionDatesRequest"/>
+  <output message="tns:GetAvailableCollectionDatesResponse"/>
 </operation>
 ```
 
@@ -71,18 +71,18 @@ The `AddShipment` method creates a new shipment in Despatch Bay
 
 ```wsdl
 <message name="AddShipmentRequest">
-<part name="Shipment" type="tns:ShipmentRequestType"/>
+  <part name="Shipment" type="tns:ShipmentRequestType"/>
 </message>
 <message name="AddShipmentResponse">
-<part name="ShipmentID" type="xsd:string"/>
+  <part name="ShipmentID" type="xsd:string"/>
 </message>
 
 ...
 
 <operation name="AddShipment">
-<documentation>Queues a new shipment</documentation>
-<input message="tns:AddShipmentRequest"/>
-<output message="tns:AddShipmentResponse"/>
+  <documentation>Queues a new shipment</documentation>
+  <input message="tns:AddShipmentRequest"/>
+  <output message="tns:AddShipmentResponse"/>
 </operation>
 ```
 
@@ -96,18 +96,18 @@ The `GetShipment` method returns an existing shipment from Despatch Bay
 
 ```wsdl
 <message name="GetShipmentRequest">
-<part name="ShipmentID" type="xsd:string"/>
+  <part name="ShipmentID" type="xsd:string"/>
 </message>
 <message name="GetShipmentResponse">
-<part name="return" type="tns:ShipmentReturnType"/>
+  <part name="return" type="tns:ShipmentReturnType"/>
 </message>
 
 ...
 
 <operation name="GetShipment">
-<documentation>Returns an existing shipment</documentation>
-<input message="tns:GetShipmentRequest"/>
-<output message="tns:GetShipmentResponse"/>
+  <documentation>Returns an existing shipment</documentation>
+  <input message="tns:GetShipmentRequest"/>
+  <output message="tns:GetShipmentResponse"/>
 </operation>
 ```
 
@@ -121,20 +121,20 @@ The `CancelShipment` method attempts to cancel an existing shipment. Shipment ca
 
 ```wsdl
 <message name="CancelShipmentRequest">
-<part name="ShipmentID" type="xsd:string"/>
+  <part name="ShipmentID" type="xsd:string"/>
 </message>
 <message name="CancelShipmentResponse">
-<part name="Response" type="xsd:boolean"/>
+  <part name="Response" type="xsd:boolean"/>
 </message>
 
 ...
 
 <operation name="CancelShipment">
-<documentation>
-Cancels an existing shipment if it has not already been despatched
-</documentation>
-<input message="tns:CancelShipmentRequest"/>
-<output message="tns:CancelShipmentResponse"/>
+  <documentation>
+    Cancels an existing shipment if it has not already been despatched
+  </documentation>
+  <input message="tns:CancelShipmentRequest"/>
+  <output message="tns:CancelShipmentResponse"/>
 </operation>
 ```
 > **Note:** This method will return boolean indicating the success of the cancellation
@@ -166,15 +166,15 @@ The `AddressType` object Represents a postal address
 
 ```wsdl
 <xsd:complexType name="AddressType">
-<xsd:all>
-<xsd:element name="CompanyName" type="xsd:string" minOccurs="0" maxOccurs="1"/>
-<xsd:element name="Street" type="xsd:string" minOccurs="1" maxOccurs="1"/>
-<xsd:element name="Locality" type="xsd:string" minOccurs="0" maxOccurs="1"/>
-<xsd:element name="TownCity" type="xsd:string" minOccurs="1" maxOccurs="1"/>
-<xsd:element name="County" type="xsd:string" minOccurs="0" maxOccurs="1"/>
-<xsd:element name="PostalCode" type="xsd:string" minOccurs="1" maxOccurs="1"/>
-<xsd:element name="CountryCode" type="xsd:string" minOccurs="1" maxOccurs="1"/>
-</xsd:all>
+  <xsd:all>
+    <xsd:element name="CompanyName" type="xsd:string" minOccurs="0" maxOccurs="1"/>
+    <xsd:element name="Street" type="xsd:string" minOccurs="1" maxOccurs="1"/>
+    <xsd:element name="Locality" type="xsd:string" minOccurs="0" maxOccurs="1"/>
+    <xsd:element name="TownCity" type="xsd:string" minOccurs="1" maxOccurs="1"/>
+    <xsd:element name="County" type="xsd:string" minOccurs="0" maxOccurs="1"/>
+    <xsd:element name="PostalCode" type="xsd:string" minOccurs="1" maxOccurs="1"/>
+    <xsd:element name="CountryCode" type="xsd:string" minOccurs="1" maxOccurs="1"/>
+  </xsd:all>
 </xsd:complexType>
 ```
 
@@ -194,9 +194,9 @@ The `CollectionDateType` object represents a collection date
 
 ```wsdl
 <xsd:complexType name="CollectionDateType">
-<xsd:all>
-<xsd:element name="CollectionDate" type="xsd:string" minOccurs="1" maxOccurs="1"/>
-</xsd:all>
+  <xsd:all>
+    <xsd:element name="CollectionDate" type="xsd:string" minOccurs="1" maxOccurs="1"/>
+  </xsd:all>
 </xsd:complexType>
 ```
 
@@ -210,11 +210,11 @@ The `CollectionDateType` object represents a collection date
 
 ```wsdl
 <xsd:complexType name="ArrayOfCollectionDateType">
-<xsd:complexContent>
-<xsd:restriction base="SOAP-ENC:Array">
-<xsd:attribute ref="SOAP-ENC:arrayType" wsdl:arrayType="tns:CollectionDateType[]"/>
-</xsd:restriction>
-</xsd:complexContent>
+  <xsd:complexContent>
+    <xsd:restriction base="SOAP-ENC:Array">
+      <xsd:attribute ref="SOAP-ENC:arrayType" wsdl:arrayType="tns:CollectionDateType[]"/>
+    </xsd:restriction>
+  </xsd:complexContent>
 </xsd:complexType>
 ```
 
@@ -224,10 +224,10 @@ The `CourierType` object represents a shipping courier
 
 ```wsdl
 <xsd:complexType name="CourierType">
-<xsd:all>
-<xsd:element name="CourierID" type="xsd:string" minOccurs="1" maxOccurs="1"/>
-<xsd:element name="CourierName" type="xsd:string" minOccurs="1" maxOccurs="1"/>
-</xsd:all>
+  <xsd:all>
+    <xsd:element name="CourierID" type="xsd:string" minOccurs="1" maxOccurs="1"/>
+    <xsd:element name="CourierName" type="xsd:string" minOccurs="1" maxOccurs="1"/>
+  </xsd:all>
 </xsd:complexType>
 ```
 
@@ -242,11 +242,11 @@ The `CourierType` object represents a shipping courier
 
 ```wsdl
 <xsd:complexType name="ArrayOfCourierType">
-<xsd:complexContent>
-<xsd:restriction base="SOAP-ENC:Array">
-<xsd:attribute ref="SOAP-ENC:arrayType" wsdl:arrayType="tns:CourierType[]"/>
-</xsd:restriction>
-</xsd:complexContent>
+  <xsd:complexContent>
+    <xsd:restriction base="SOAP-ENC:Array">
+      <xsd:attribute ref="SOAP-ENC:arrayType" wsdl:arrayType="tns:CourierType[]"/>
+    </xsd:restriction>
+  </xsd:complexContent>
 </xsd:complexType>
 ```
 
@@ -256,15 +256,15 @@ The `ParcelType` object represents a parcel
 
 ```wsdl
 <xsd:complexType name="ParcelType">
-<xsd:all>
-<xsd:element name="Weight" type="xsd:float" minOccurs="1" maxOccurs="1"/>
-<xsd:element name="Length" type="xsd:float" minOccurs="1" maxOccurs="1"/>
-<xsd:element name="Width" type="xsd:float" minOccurs="1" maxOccurs="1"/>
-<xsd:element name="Height" type="xsd:float" minOccurs="1" maxOccurs="1"/>
-<xsd:element name="Contents" type="xsd:string" minOccurs="1" maxOccurs="1"/>
-<xsd:element name="Value" type="xsd:float" minOccurs="1" maxOccurs="1"/>
-<xsd:element name="TrackingNumber" type="xsd:string" minOccurs="0" maxOccurs="1"/>
-</xsd:all>
+  <xsd:all>
+    <xsd:element name="Weight" type="xsd:float" minOccurs="1" maxOccurs="1"/>
+    <xsd:element name="Length" type="xsd:float" minOccurs="1" maxOccurs="1"/>
+    <xsd:element name="Width" type="xsd:float" minOccurs="1" maxOccurs="1"/>
+    <xsd:element name="Height" type="xsd:float" minOccurs="1" maxOccurs="1"/>
+    <xsd:element name="Contents" type="xsd:string" minOccurs="1" maxOccurs="1"/>
+    <xsd:element name="Value" type="xsd:float" minOccurs="1" maxOccurs="1"/>
+    <xsd:element name="TrackingNumber" type="xsd:string" minOccurs="0" maxOccurs="1"/>
+  </xsd:all>
 </xsd:complexType>
 ```
 
@@ -289,11 +289,11 @@ The `ParcelType` object represents a parcel
 
 ```wsdl
 <xsd:complexType name="ArrayOfParcelType">
-<xsd:complexContent>
-<xsd:restriction base="SOAP-ENC:Array">
-<xsd:attribute ref="SOAP-ENC:arrayType" wsdl:arrayType="tns:ParcelType[]"/>
-</xsd:restriction>
-</xsd:complexContent>
+  <xsd:complexContent>
+    <xsd:restriction base="SOAP-ENC:Array">
+      <xsd:attribute ref="SOAP-ENC:arrayType" wsdl:arrayType="tns:ParcelType[]"/>
+    </xsd:restriction>
+  </xsd:complexContent>
 </xsd:complexType>
 ```
 
@@ -303,12 +303,12 @@ The `ServiceType` object represents a shipping service
 
 ```wsdl
 <xsd:complexType name="ServiceType">
-<xsd:all>
-<xsd:element name="ServiceID" type="xsd:int" minOccurs="1" maxOccurs="1"/>
-<xsd:element name="Name" type="xsd:string" minOccurs="1" maxOccurs="1"/>
-<xsd:element name="Cost" type="xsd:float" minOccurs="1" maxOccurs="1"/>
-<xsd:element name="Courier" type="tns:CourierType" minOccurs="1" maxOccurs="1"/>
-</xsd:all>
+  <xsd:all>
+    <xsd:element name="ServiceID" type="xsd:int" minOccurs="1" maxOccurs="1"/>
+    <xsd:element name="Name" type="xsd:string" minOccurs="1" maxOccurs="1"/>
+    <xsd:element name="Cost" type="xsd:float" minOccurs="1" maxOccurs="1"/>
+    <xsd:element name="Courier" type="tns:CourierType" minOccurs="1" maxOccurs="1"/>
+  </xsd:all>
 </xsd:complexType>
 ```
 
@@ -325,11 +325,11 @@ The `ServiceType` object represents a shipping service
 
 ```wsdl
 <xsd:complexType name="ArrayOfServiceType">
-<xsd:complexContent>
-<xsd:restriction base="SOAP-ENC:Array">
-<xsd:attribute ref="SOAP-ENC:arrayType" wsdl:arrayType="tns:ServiceType[]"/>
-</xsd:restriction>
-</xsd:complexContent>
+  <xsd:complexContent>
+    <xsd:restriction base="SOAP-ENC:Array">
+      <xsd:attribute ref="SOAP-ENC:arrayType" wsdl:arrayType="tns:ServiceType[]"/>
+    </xsd:restriction>
+  </xsd:complexContent>
 </xsd:complexType>
 ```
 
@@ -339,12 +339,12 @@ The `RecipientAddress` object represents a recipient's address
 
 ```wsdl
 <xsd:complexType name="RecipientAddressType">
-<xsd:all>
-<xsd:element name="RecipientName" type="xsd:string" minOccurs="1" maxOccurs="1"/>
-<xsd:element name="RecipientTelephone" type="xsd:string" minOccurs="0" maxOccurs="1"/>
-<xsd:element name="RecipientEmail" type="xsd:string" minOccurs="0" maxOccurs="1"/>
-<xsd:element name="RecipientAddress" type="tns:AddressType" minOccurs="1" maxOccurs="1"/>
-</xsd:all>
+  <xsd:all>
+    <xsd:element name="RecipientName" type="xsd:string" minOccurs="1" maxOccurs="1"/>
+    <xsd:element name="RecipientTelephone" type="xsd:string" minOccurs="0" maxOccurs="1"/>
+    <xsd:element name="RecipientEmail" type="xsd:string" minOccurs="0" maxOccurs="1"/>
+    <xsd:element name="RecipientAddress" type="tns:AddressType" minOccurs="1" maxOccurs="1"/>
+  </xsd:all>
 </xsd:complexType>
 ```
 
@@ -363,13 +363,13 @@ The `SenderAddress` object represents a sender's address
 
 ```wsdl
 <xsd:complexType name="SenderAddressType">
-<xsd:all>
-<xsd:element name="SenderName" type="xsd:string" minOccurs="1" maxOccurs="1"/>
-<xsd:element name="SenderTelephone" type="xsd:string" minOccurs="1" maxOccurs="1"/>
-<xsd:element name="SenderEmail" type="xsd:string" minOccurs="1" maxOccurs="1"/>
-<xsd:element name="SenderAddress" type="tns:AddressType" minOccurs="1" maxOccurs="1"/>
-<xsd:element name="SenderAddressID" type="xsd:int" minOccurs="0" maxOccurs="1"/>
-</xsd:all>
+  <xsd:all>
+    <xsd:element name="SenderName" type="xsd:string" minOccurs="1" maxOccurs="1"/>
+    <xsd:element name="SenderTelephone" type="xsd:string" minOccurs="1" maxOccurs="1"/>
+    <xsd:element name="SenderEmail" type="xsd:string" minOccurs="1" maxOccurs="1"/>
+    <xsd:element name="SenderAddress" type="tns:AddressType" minOccurs="1" maxOccurs="1"/>
+    <xsd:element name="SenderAddressID" type="xsd:int" minOccurs="0" maxOccurs="1"/>
+  </xsd:all>
 </xsd:complexType>
 ```
 
@@ -392,15 +392,15 @@ The `ShipmentRequestType` object represents a shipment you intend to create
 
 ```wsdl
 <xsd:complexType name="ShipmentRequestType">
-<xsd:all>
-<xsd:element name="ServiceID" type="xsd:int" minOccurs="1" maxOccurs="1"/>
-<xsd:element name="Parcels" type="tns:ArrayOfParcelType" minOccurs="1" maxOccurs="1"/>
-<xsd:element name="ClientReference" type="xsd:string" minOccurs="0" maxOccurs="1"/>
-<xsd:element name="CollectionDate" type="tns:CollectionDateType" minOccurs="1" maxOccurs="1"/>
-<xsd:element name="SenderAddress" type="tns:SenderAddressType" minOccurs="0" maxOccurs="1"/>
-<xsd:element name="RecipientAddress" type="tns:RecipientAddressType" minOccurs="1" maxOccurs="1"/>
-<xsd:element name="FollowShipment" type="xsd:boolean" minOccurs="0" maxOccurs="1"/>
-</xsd:all>
+  <xsd:all>
+    <xsd:element name="ServiceID" type="xsd:int" minOccurs="1" maxOccurs="1"/>
+    <xsd:element name="Parcels" type="tns:ArrayOfParcelType" minOccurs="1" maxOccurs="1"/>
+    <xsd:element name="ClientReference" type="xsd:string" minOccurs="0" maxOccurs="1"/>
+    <xsd:element name="CollectionDate" type="tns:CollectionDateType" minOccurs="1" maxOccurs="1"/>
+    <xsd:element name="SenderAddress" type="tns:SenderAddressType" minOccurs="0" maxOccurs="1"/>
+    <xsd:element name="RecipientAddress" type="tns:RecipientAddressType" minOccurs="1" maxOccurs="1"/>
+    <xsd:element name="FollowShipment" type="xsd:boolean" minOccurs="0" maxOccurs="1"/>
+  </xsd:all>
 </xsd:complexType>
 ```
 
@@ -420,18 +420,18 @@ The `ShipmentReturnType` object represents a shipment within Despatch Bay
 
 ```wsdl
 <xsd:complexType name="ShipmentReturnType">
-<xsd:all>
-<xsd:element name="ShipmentID" type="xsd:string" minOccurs="1" maxOccurs="1"/>
-<xsd:element name="ServiceID" type="xsd:int" minOccurs="1" maxOccurs="1"/>
-<xsd:element name="Parcels" type="tns:ArrayOfParcelType" minOccurs="1" maxOccurs="1"/>
-<xsd:element name="ClientReference" type="xsd:string" minOccurs="0" maxOccurs="1"/>
-<xsd:element name="RecipientAddress" type="tns:RecipientAddressType" minOccurs="1" maxOccurs="1"/>
-<xsd:element name="IsFollowed" type="xsd:boolean" minOccurs="0" maxOccurs="1"/>
-<xsd:element name="IsDespatched" type="xsd:boolean" minOccurs="1" maxOccurs="1"/>
-<xsd:element name="IsPrinted" type="xsd:boolean" minOccurs="1" maxOccurs="1"/>
-<xsd:element name="IsDelivered" type="xsd:boolean" minOccurs="1" maxOccurs="1"/>
-<xsd:element name="IsCancelled" type="xsd:boolean" minOccurs="1" maxOccurs="1"/>
-</xsd:all>
+  <xsd:all>
+    <xsd:element name="ShipmentID" type="xsd:string" minOccurs="1" maxOccurs="1"/>
+    <xsd:element name="ServiceID" type="xsd:int" minOccurs="1" maxOccurs="1"/>
+    <xsd:element name="Parcels" type="tns:ArrayOfParcelType" minOccurs="1" maxOccurs="1"/>
+    <xsd:element name="ClientReference" type="xsd:string" minOccurs="0" maxOccurs="1"/>
+    <xsd:element name="RecipientAddress" type="tns:RecipientAddressType" minOccurs="1" maxOccurs="1"/>
+    <xsd:element name="IsFollowed" type="xsd:boolean" minOccurs="0" maxOccurs="1"/>
+    <xsd:element name="IsDespatched" type="xsd:boolean" minOccurs="1" maxOccurs="1"/>
+    <xsd:element name="IsPrinted" type="xsd:boolean" minOccurs="1" maxOccurs="1"/>
+    <xsd:element name="IsDelivered" type="xsd:boolean" minOccurs="1" maxOccurs="1"/>
+    <xsd:element name="IsCancelled" type="xsd:boolean" minOccurs="1" maxOccurs="1"/>
+  </xsd:all>
 </xsd:complexType>
 ```
 
