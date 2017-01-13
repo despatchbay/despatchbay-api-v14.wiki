@@ -137,7 +137,7 @@ Cancels an existing shipment if it has not already been despatched
 <output message="tns:CancelShipmentResponse"/>
 </operation>
 ```
-> **Note:** This method will return boolean depending on the success of the cancellation
+> **Note:** This method will return boolean indicating the success of the cancellation
 
 | Input               | Output  |
 | ------------------- | ------- |
