@@ -26,8 +26,8 @@ The `GetAccount` method returns account information, including the account balan
 </operation>
 ```
 
-| Input     | Output                     |
-| --------- | -------------------------- |
+| Input     | Output                      |
+| --------- | --------------------------- |
 | none      | [AccountType](#accounttype) |
 
 ### GetAccountBalance
@@ -51,8 +51,8 @@ Returns your current account balance and available balance
 </operation>
 ```
 
-| Input     | Output                     |
-| --------- | -------------------------- |
+| Input     | Output                                    |
+| --------- | ----------------------------------------- |
 | none      | [AccountBalanceType](#accountbalancetype) |
 
 ## Types
@@ -71,11 +71,11 @@ Returns your current account balance and available balance
 </xsd:complexType>
 ```
 
-| Element Name     | Data Type           |
-| ---------------- | ------------------- |
-| `AccountID`      | Integer             |
-| `AccountName`    | String              |
-| `AccountBalance` | [AccountBalanceType](#accountbalancetype)  |
+| Element Name     | Type                                       | Description
+| ---------------- | ------------------------------------------ | -----------
+| `AccountID`      | Integer                                    | The Despatch Bay account ID
+| `AccountName`    | String                                     | The account name
+| `AccountBalance` | [AccountBalanceType](#accountbalancetype)  | An object representing the current balance of the account
 
 ### AccountBalanceType
 ```wsdl
@@ -87,7 +87,7 @@ Returns your current account balance and available balance
 </xsd:complexType>
 ```
 
-| Element Name       | Data Type           | Description
+| Element Name       | Type                | Description
 | ------------------ | ------------------- | -----------
 | `Balance`          | Float               | The current balance of credits on the account
 | `AvailableBalance` | Float               | The current available balance (taking into account any overdraft limit)
