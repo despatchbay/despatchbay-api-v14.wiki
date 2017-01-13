@@ -49,6 +49,11 @@ The `GetTracking` method returns tracking information for a parcel
 </xsd:complexType>
 ````
 
+| Element Name  | Type     | Description
+| ------------- | -------- | -----------
+| `Code`        | Integer  | The tracking code
+| `Description` | String   | Description of the tracking code
+
 ### ArrayOfTrackingCodeType
 
 ````wsdl
