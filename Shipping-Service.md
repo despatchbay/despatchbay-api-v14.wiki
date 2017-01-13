@@ -63,7 +63,7 @@ Returns all available collection dates for a specific sender address and courier
 
 | Input                                       | Output                                                  |
 | ------------------------------------------- | ------------------------------------------------------- |
-| [SenderAddressType](#senderaddresstype)<br> CourierID     | [ArrayOfCollectionDateType](#arrayofcollectiondatetype) |
+| [SenderAddressType](#senderaddresstype)<br> (Integer) CourierID     | [ArrayOfCollectionDateType](#arrayofcollectiondatetype) |
 
 ### AddShipment
 
