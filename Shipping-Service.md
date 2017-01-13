@@ -12,7 +12,7 @@ The Shipping Service lets you lookup which shipping services are available servi
 
 ### GetAvailableServices
 
-The `GetAvailableServices` method returns a list of shipping services which are available for a given recipient address.
+The `GetAvailableServices` method returns a list of shipping services which are available for a given [ShipmentRequestType](#shipmentrequesttype)
 
 ```wsdl
 <message name="GetAvailableServicesRequest">
@@ -37,7 +37,111 @@ Returns all available courier services for a specific recipient address
 | ------------------------------------------- | ----------------------------------------- |
 | [ShipmentRequestType](#shipmentrequesttype) | [ArrayOfServiceType](#arrayofservicetype) |
 
+### GetAvailableCollectionDates
 
+The `GetAvailableCollectionDates` method lists the possible collection dates for a given [SenderAddressType](#senderaddresstype)
+
+```wsdl
+<message name="GetAvailableCollectionDatesRequest">
+<part name="SenderAddress" type="tns:SenderAddressType"/>
+<part name="CourierID" type="xsd:int"/>
+</message>
+<message name="GetAvailableCollectionDatesResponse">
+<part name="return" type="tns:ArrayOfCollectionDateType"/>
+</message>
+
+...
+
+<operation name="GetAvailableCollectionDates">
+<documentation>
+Returns all available collection dates for a specific sender address and courier
+</documentation>
+<input message="tns:GetAvailableCollectionDatesRequest"/>
+<output message="tns:GetAvailableCollectionDatesResponse"/>
+</operation>
+```
+
+| Input                                       | Output                                                  |
+| ------------------------------------------- | ------------------------------------------------------- |
+| [SenderAddressType](#senderaddresstype)<br> CourierID     | [ArrayOfCollectionDateType](#arrayofcollectiondatetype) |
+
+### AddShipment
+
+The `AddShipment` method creates a new shipment in Despatch Bay
+
+```wsdl
+<message name="AddShipmentRequest">
+<part name="Shipment" type="tns:ShipmentRequestType"/>
+</message>
+<message name="AddShipmentResponse">
+<part name="ShipmentID" type="xsd:string"/>
+</message>
+
+...
+
+<operation name="AddShipment">
+<documentation>Queues a new shipment</documentation>
+<input message="tns:AddShipmentRequest"/>
+<output message="tns:AddShipmentResponse"/>
+</operation>
+```
+
+| Input                                       | Output              |
+| ------------------------------------------- | ------------------- |
+| [ShipmentRequestType](#shipmentrequesttype) | (String) ShipmentID |
+
+### GetShipment
+
+The `GetShipment` method returns an existing shipment from Despatch Bay
+
+```wsdl
+<message name="GetShipmentRequest">
+<part name="ShipmentID" type="xsd:string"/>
+</message>
+<message name="GetShipmentResponse">
+<part name="return" type="tns:ShipmentReturnType"/>
+</message>
+
+...
+
+<operation name="GetShipment">
+<documentation>Returns an existing shipment</documentation>
+<input message="tns:GetShipmentRequest"/>
+<output message="tns:GetShipmentResponse"/>
+</operation>
+```
+
+| Input               | Output                                    |
+| ------------------- | ----------------------------------------- |
+| (String) ShipmentID | [ShipmentReturnType](#shipmentreturntype) |
+
+### CancelShipment
+
+The `CancelShipment` method attempts to cancel an existing shipment. Shipment cancellation will usually succeed as long as a shipment has not yet been despatched. `CancelShipment` will fail when called with a shipment ID which has already been cancelled.
+
+```wsdl
+<message name="CancelShipmentRequest">
+<part name="ShipmentID" type="xsd:string"/>
+</message>
+<message name="CancelShipmentResponse">
+<part name="Response" type="xsd:boolean"/>
+</message>
+
+...
+
+<operation name="CancelShipment">
+<documentation>
+Cancels an existing shipment if it has not already been despatched
+</documentation>
+<input message="tns:CancelShipmentRequest"/>
+<output message="tns:CancelShipmentResponse"/>
+</operation>
+```
+> **Note:** This method will return boolean depending on the success of the cancellation
+
+| Input               | Output  |
+| ------------------- | ------- |
+| (String) ShipmentID | Boolean |
 
 ## Types
 
