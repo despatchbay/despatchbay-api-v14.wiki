@@ -27,9 +27,9 @@ The `GetTracking` method returns tracking information for a parcel
 </operation>
 ````
 
-| Input                   | Output                                    |
-| ----------------------- | ----------------------------------------- |
-| (String) TrackingNumber | [TrackingReturnType](#trackingreturntype) |
+| Input                     | Output                                      |
+| ------------------------- | ------------------------------------------- |
+| (String) `TrackingNumber` | [`TrackingReturnType`](#trackingreturntype) |
 
 ## Types
 
@@ -39,6 +39,8 @@ The `GetTracking` method returns tracking information for a parcel
 * [TrackingReturnType](#trackingreturntype)
 
 ### TrackingCodeType
+
+The `TrackingCodeType` object represents a tracking event code. A tracking event code is a category of event which may occur relating to a parcel such as "Delivered" or "Arrived at Hub". Tracking codes are unique per courier. The same type of tracking event may have one or more differing codes for each courier.
 
 ````wsdl
 <xsd:complexType name="TrackingCodeType">
@@ -55,6 +57,8 @@ The `GetTracking` method returns tracking information for a parcel
 | `Description` | String   | Description of the tracking code
 
 ### ArrayOfTrackingCodeType
+
+`ArrayOfTrackingCodeType` is an array of [`TrackingCodeType`](#trackingcodetype) objects
 
 ````wsdl
 <xsd:complexType name="ArrayOfTrackingCodeType">
