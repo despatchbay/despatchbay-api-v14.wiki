@@ -12,18 +12,18 @@ The `GetTracking` method returns tracking information for a parcel
 
 ````wsdl
 <message name="GetTrackingRequest">
-<part name="trackingNumber" type="xsd:string"/>
+  <part name="trackingNumber" type="xsd:string"/>
 </message>
 <message name="GetTrackingResponse">
-<part name="return" type="tns:TrackingReturnType"/>
+  <part name="return" type="tns:TrackingReturnType"/>
 </message>
 
 ...
 
 <operation name="GetTracking">
-<documentation>Returns tracking information for a tracking number</documentation>
-<input message="tns:GetTrackingRequest"/>
-<output message="tns:GetTrackingResponse"/>
+  <documentation>Returns tracking information for a tracking number</documentation>
+  <input message="tns:GetTrackingRequest"/>
+  <output message="tns:GetTrackingResponse"/>
 </operation>
 ````
 
@@ -35,7 +35,7 @@ The `GetTracking` method returns tracking information for a parcel
 
 * [TrackingCodeType](#trackingcodetype)
 * [ArrayOfTrackingCodeType](#arrayoftrackingcodetype)
-* [TrackingType](#trackingtype)
+* [TrackingEventType](#trackingeventtype)
 * [TrackingReturnType](#trackingreturntype)
 
 ### TrackingCodeType
@@ -64,38 +64,38 @@ The `TrackingCodeType` object represents a tracking event code.
 
 ````wsdl
 <xsd:complexType name="ArrayOfTrackingCodeType">
-<xsd:complexContent>
-<xsd:restriction base="SOAP-ENC:Array">
-<xsd:attribute ref="SOAP-ENC:arrayType" wsdl:arrayType="tns:TrackingCodeType[]"/>
-</xsd:restriction>
-</xsd:complexContent>
+  <xsd:complexContent>
+    <xsd:restriction base="SOAP-ENC:Array">
+      <xsd:attribute ref="SOAP-ENC:arrayType" wsdl:arrayType="tns:TrackingCodeType[]"/>
+    </xsd:restriction>
+  </xsd:complexContent>
 </xsd:complexType>
 ````
 
-### TrackingType
+### TrackingEventType
 
 ````wsdl
-<xsd:complexType name="TrackingType">
-<xsd:all>
-<xsd:element name="Date" type="xsd:string"/>
-<xsd:element name="Time" type="xsd:string"/>
-<xsd:element name="Code" type="xsd:string"/>
-<xsd:element name="Description" type="xsd:string"/>
-<xsd:element name="Location" type="xsd:string"/>
-<xsd:element name="Signatory" type="xsd:string"/>
-</xsd:all>
+<xsd:complexType name="TrackingEventType">
+  <xsd:all>
+    <xsd:element name="Date" type="xsd:string"/>
+    <xsd:element name="Time" type="xsd:string"/>
+    <xsd:element name="Code" type="xsd:string"/>
+    <xsd:element name="Description" type="xsd:string"/>
+    <xsd:element name="Location" type="xsd:string"/>
+    <xsd:element name="Signatory" type="xsd:string"/>
+  </xsd:all>
 </xsd:complexType>
 ````
 
-### ArrayOfTrackingType
+### ArrayOfTrackingEventType
 
 ````wsdl
-<xsd:complexType name="ArrayOfTrackingType">
-<xsd:complexContent>
-<xsd:restriction base="SOAP-ENC:Array">
-<xsd:attribute ref="SOAP-ENC:arrayType" wsdl:arrayType="tns:TrackingType[]"/>
-</xsd:restriction>
-</xsd:complexContent>
+<xsd:complexType name="ArrayOfTrackingEventType">
+  <xsd:complexContent>
+    <xsd:restriction base="SOAP-ENC:Array">
+      <xsd:attribute ref="SOAP-ENC:arrayType" wsdl:arrayType="tns:TrackingType[]"/>
+    </xsd:restriction>
+  </xsd:complexContent>
 </xsd:complexType>
 ````
 
@@ -103,13 +103,13 @@ The `TrackingCodeType` object represents a tracking event code.
 
 ````wsdl
 <xsd:complexType name="TrackingReturnType">
-<xsd:all>
-<xsd:element name="CourierName" type="xsd:string"/>
-<xsd:element name="CourierID" type="xsd:int"/>
-<xsd:element name="ServiceName" type="xsd:string"/>
-<xsd:element name="ServiceID" type="xsd:int"/>
-<xsd:element name="TrackingType" type="xsd:string"/>
-<xsd:element name="TrackingHistory" type="tns:ArrayOfTrackingType"/>
-</xsd:all>
+  <xsd:all>
+    <xsd:element name="CourierName" type="xsd:string"/>
+    <xsd:element name="CourierID" type="xsd:int"/>
+    <xsd:element name="ServiceName" type="xsd:string"/>
+    <xsd:element name="ServiceID" type="xsd:int"/>
+    <xsd:element name="TrackingType" type="xsd:string"/>
+    <xsd:element name="TrackingHistory" type="tns:ArrayOfTrackingEventType"/>
+  </xsd:all>
 </xsd:complexType>
 ````
