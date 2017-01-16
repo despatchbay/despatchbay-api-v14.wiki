@@ -143,5 +143,5 @@ The `AddressType` object represents a postal address. Addresses returned by the 
 
 | Element Name | Type    | Description
 | ------------ | ------- | --------------------------------------------------------------------------------------
-| `Key`        | String  | Unique key identifying the address. For use with [`GetAddressByKey`](#getaddressbykey) <br> **Example:** `GU104AE1004`
+| `Key`        | String  | Unique key identifying the address. Keys can be passed into [`GetAddressByKey`](#getaddressbykey) to obtain a structured [`AddressType`](#addresstype) object. <br> **Example:** `GU104AE1004`
 | `Address`    | String  | a single-line unstructured string representation of the address
