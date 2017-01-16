@@ -23,7 +23,9 @@ For more details on how to use HTTP Basic Authentication you should consult the 
 
 ## Rate Limiting
 
-To ensure quality of service for all customers we have implemented a system of rate limiting within each of the services. Each service has a rate limiting window and a corresponding maximum number of requests. None of the services currently support returning rate limiting headers so your application will need to monitor it's own usage in order to prevent running into rate limits. When a rate limit is exceeded, the service will return `HTTP/1.1 429 Too Many Requests`
+To ensure quality of service for all customers we have implemented a system of rate limiting within each of the services. Each service has a rate limiting window and a corresponding maximum number of requests. 
+
+None of the services currently support returning rate limiting headers so your application will need to monitor it's own usage in order to prevent running into rate limits. When a rate limit is exceeded, the service will return `HTTP/1.1 429 Too Many Requests`
 
 ### Rate Limits
 
