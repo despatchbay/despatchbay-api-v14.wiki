@@ -40,7 +40,9 @@ The `GetTracking` method returns tracking information for a parcel
 
 ### TrackingCodeType
 
-The `TrackingCodeType` object represents a tracking event code. A tracking event code is a category of event which may occur relating to a parcel such as "Delivered" or "Arrived at Hub". Tracking codes are unique per courier. The same type of tracking event may have one or more differing codes for each courier.
+The `TrackingCodeType` object represents a tracking event code. 
+
+> **Tip:** A tracking event code is a category of event which may occur relating to a parcel such as "Delivered" or "Arrived at Hub". Tracking codes are unique per courier. The same type of tracking event may have one or more differing codes for each courier.
 
 ````wsdl
 <xsd:complexType name="TrackingCodeType">
