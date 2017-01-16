@@ -63,7 +63,7 @@ The `GetAvailableCollectionDates` method lists the possible collection dates for
 
 | Input                                       | Output                                                  |
 | ------------------------------------------- | ------------------------------------------------------- |
-| [`SenderAddressType`](#senderaddresstype)<br> (Integer) CourierID     | [`ArrayOfCollectionDateType`](#arrayofcollectiondatetype) |
+| [`SenderAddressType`](#senderaddresstype)<br> (Integer) `CourierID`     | [`ArrayOfCollectionDateType`](#arrayofcollectiondatetype) |
 
 ### AddShipment
 
