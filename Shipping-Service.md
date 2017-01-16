@@ -12,7 +12,7 @@ The Shipping Service lets you lookup which shipping services are available servi
 
 ### GetAvailableServices
 
-The `GetAvailableServices` method returns a list of shipping services which are available for a given [ShipmentRequestType](#shipmentrequesttype)
+The `GetAvailableServices` method returns a list of shipping services which are available for a given [`ShipmentRequestType`](#shipmentrequesttype)
 
 ```wsdl
 <message name="GetAvailableServicesRequest">
@@ -35,11 +35,11 @@ The `GetAvailableServices` method returns a list of shipping services which are 
 
 | Input                                       | Output                                    |
 | ------------------------------------------- | ----------------------------------------- |
-| [ShipmentRequestType](#shipmentrequesttype) | [ArrayOfServiceType](#arrayofservicetype) |
+| [`ShipmentRequestType`](#shipmentrequesttype) | [`ArrayOfServiceType`](#arrayofservicetype) |
 
 ### GetAvailableCollectionDates
 
-The `GetAvailableCollectionDates` method lists the possible collection dates for a given [SenderAddressType](#senderaddresstype)
+The `GetAvailableCollectionDates` method lists the possible collection dates for a given [`SenderAddressType`](#senderaddresstype)
 
 ```wsdl
 <message name="GetAvailableCollectionDatesRequest">
@@ -63,7 +63,7 @@ The `GetAvailableCollectionDates` method lists the possible collection dates for
 
 | Input                                       | Output                                                  |
 | ------------------------------------------- | ------------------------------------------------------- |
-| [SenderAddressType](#senderaddresstype)<br> (Integer) CourierID     | [ArrayOfCollectionDateType](#arrayofcollectiondatetype) |
+| [`SenderAddressType`](#senderaddresstype)<br> (Integer) CourierID     | [`ArrayOfCollectionDateType`](#arrayofcollectiondatetype) |
 
 ### AddShipment
 
@@ -86,9 +86,9 @@ The `AddShipment` method creates a new shipment in Despatch Bay
 </operation>
 ```
 
-| Input                                       | Output              |
-| ------------------------------------------- | ------------------- |
-| [ShipmentRequestType](#shipmentrequesttype) | (String) ShipmentID |
+| Input                                         | Output                |
+| --------------------------------------------- | --------------------- |
+| [`ShipmentRequestType`](#shipmentrequesttype) | (String) `ShipmentID` |
 
 ### GetShipment
 
@@ -111,9 +111,9 @@ The `GetShipment` method returns an existing shipment from Despatch Bay
 </operation>
 ```
 
-| Input               | Output                                    |
-| ------------------- | ----------------------------------------- |
-| (String) ShipmentID | [ShipmentReturnType](#shipmentreturntype) |
+| Input                 | Output                                      |
+| --------------------- | ------------------------------------------- |
+| (String) `ShipmentID` | [`ShipmentReturnType`](#shipmentreturntype) |
 
 ### CancelShipment
 
@@ -139,9 +139,9 @@ The `CancelShipment` method attempts to cancel an existing shipment. Shipment ca
 ```
 > **Note:** This method will return boolean indicating the success of the cancellation
 
-| Input               | Output  |
-| ------------------- | ------- |
-| (String) ShipmentID | Boolean |
+| Input                 | Output  |
+| --------------------- | ------- |
+| (String) `ShipmentID` | Boolean |
 
 ## Types
 
@@ -234,7 +234,7 @@ The `CourierType` object represents a shipping courier
 | Element Name   | Type   | Description
 | -------------- | ------ | -----------
 | `CourierID`    | String | An ID representing the courier
-| `CourierName`  | String | The display name of the courier (eg. "Parcelforce")
+| `CourierName`  | String | The display name of the courier (eg. `"Parcelforce"`)
 
 ### ArrayOfCourierType
 
@@ -312,12 +312,12 @@ The `ServiceType` object represents a shipping service
 </xsd:complexType>
 ```
 
-| Element Name     | Type                        | Description
-| ---------------- | --------------------------- | -----------
-| `ServiceID `     | Integer                     | An ID representing the service
-| `Name`           | String                      | The name of the service
-| `Cost`           | Float                       | The cost of the service (in Despatch Bay credits)
-| `Courier`        | [CourierType](#couriertype) | The courier which provides this service
+| Element Name     | Type                          | Description
+| ---------------- | ----------------------------- | -----------
+| `ServiceID `     | Integer                       | An ID representing the service
+| `Name`           | String                        | The name of the service
+| `Cost`           | Float                         | The cost of the service (in Despatch Bay credits)
+| `Courier`        | [`CourierType`](#couriertype) | The courier which provides this service
 
 ### ArrayOfServiceType
 
@@ -350,12 +350,12 @@ The `RecipientAddress` object represents a recipient's address
 
 > **Note:** All elements become mandatory when sending outside of the United Kingdom. <br> This includes the Channel Islands (Jersey & Guernsey)
 
-| Element Name         | Type                        | Description
-| -------------------- | --------------------------- | -----------
-| `RecipientName`      | String                      | The name of the recipient
-| `RecipientTelephone` | String                      | The telephone number of the recipient _(optional)_
-| `RecipientEmail`     | String                      | The email address of the recipient _(optional)_
-| `RecipientAddress`   | [AddressType](#addresstype) | The address of the recipient
+| Element Name         | Type                          | Description
+| -------------------- | ----------------------------- | -----------
+| `RecipientName`      | String                        | The name of the recipient
+| `RecipientTelephone` | String                        | The telephone number of the recipient _(optional)_
+| `RecipientEmail`     | String                        | The email address of the recipient _(optional)_
+| `RecipientAddress`   | [`AddressType`](#addresstype) | The address of the recipient
 
 ### SenderAddressType
 
@@ -375,13 +375,13 @@ The `SenderAddress` object represents a sender's address
 
 > **Note:** Sender addresses outside of The United Kingdom are not supported.
 
-| Element Name         | Type                        | Description
-| -------------------- | --------------------------- | -----------
-| `SenderName`         | String                      | The name of the sender
-| `SenderTelephone`    | String                      | The telephone number of the sender
-| `SenderEmail`        | String                      | The email address of the sender
-| `SenderAddress`      | [AddressType](#addresstype) | The address of the sender
-| `SenderAddressID`    | Integer                     | The ID of a registered collection address
+| Element Name         | Type                          | Description
+| -------------------- | ----------------------------- | -----------
+| `SenderName`         | String                        | The name of the sender
+| `SenderTelephone`    | String                        | The telephone number of the sender
+| `SenderEmail`        | String                        | The email address of the sender
+| `SenderAddress`      | [`AddressType`](#addresstype) | The address of the sender
+| `SenderAddressID`    | Integer                       | The ID of a registered collection address
 
 > **Note:** `SenderAddress` and `SenderAddressID` are mutually exclusive.<br> 
 > Setting a `SenderAddressID` and a `SenderAddress` will result in an error.
@@ -404,15 +404,15 @@ The `ShipmentRequestType` object represents a shipment you intend to create
 </xsd:complexType>
 ```
 
-| Element Name         | Type                                        | Description
-| -------------------- | ------------------------------------------- | -----------
-| `ServiceID`          | Integer                                     | ID of the service you wish to use
-| `Parcels`            | [ArrayOfServiceType](#arrayofservicetype)   | An array of parcels
-| `ClientReference`    | String                                      | Your own reference for the shipment
-| `CollectionDate`     | [CollectionDateType](#collectiondatetype)   | Your required collection date
-| `SenderAddress`      | [SenderAddressType](#collectiondatetype)    | The address of the sender
-| `RecipientAddress`   | [RecipientAddressType](#collectiondatetype) | The address of the recipient
-| `FollowShipment`     | Boolean                                     | Follow the shipment on the Despatch Bay dashboard
+| Element Name         | Type                                          | Description
+| -------------------- | --------------------------------------------- | -----------
+| `ServiceID`          | Integer                                       | ID of the service you wish to use
+| `Parcels`            | [`ArrayOfServiceType`](#arrayofservicetype)   | An array of parcels
+| `ClientReference`    | String                                        | Your own reference for the shipment
+| `CollectionDate`     | [`CollectionDateType`](#collectiondatetype)   | Your required collection date
+| `SenderAddress`      | [`SenderAddressType`](#collectiondatetype)    | The address of the sender
+| `RecipientAddress`   | [`RecipientAddressType`](#collectiondatetype) | The address of the recipient
+| `FollowShipment`     | Boolean                                       | Follow the shipment on the Despatch Bay dashboard
 
 ### ShipmentReturnType
 
@@ -435,17 +435,17 @@ The `ShipmentReturnType` object represents a shipment within Despatch Bay
 </xsd:complexType>
 ```
 
-| Element Name         | Type                                        | Description
-| -------------------- | ------------------------------------------- | -----------
-| `ShipmentID`         | String                                      | The Despatch Bay shipment ID
-| `ServiceID`          | Integer                                     | The service ID
-| `Parcels`            | [ArrayOfServiceType](#arrayofservicetype)   | An array of parcels
-| `ClientReference`    | String                                      | Your own reference for the shipment
-| `CollectionDate`     | [CollectionDateType](#collectiondatetype)   | The requested collection date
-| `SenderAddress`      | [SenderAddressType](#collectiondatetype)    | The address of the sender
-| `RecipientAddress`   | [RecipientAddressType](#collectiondatetype) | The address of the recipient
-| `IsFollowed`         | Boolean                                     | Whether the shipment is followed
-| `IsPrinted`          | Boolean                                     | Whether the shipment has been printed
-| `IsDespatched`       | Boolean                                     | Whether the shipment is despatched
-| `IsDelivered`        | Boolean                                     | Whether the shipment has been delivered
-| `IsCancelled`        | Boolean                                     | Whether the shipment has been cancelled
+| Element Name         | Type                                          | Description
+| -------------------- | --------------------------------------------- | -----------
+| `ShipmentID`         | String                                        | The Despatch Bay shipment ID
+| `ServiceID`          | Integer                                       | The service ID
+| `Parcels`            | [`ArrayOfServiceType`](#arrayofservicetype)   | An array of parcels
+| `ClientReference`    | String                                        | Your own reference for the shipment
+| `CollectionDate`     | [`CollectionDateType`](#collectiondatetype)   | The requested collection date
+| `SenderAddress`      | [`SenderAddressType`](#collectiondatetype)    | The address of the sender
+| `RecipientAddress`   | [`RecipientAddressType`](#collectiondatetype) | The address of the recipient
+| `IsFollowed`         | Boolean                                       | Whether the shipment is followed
+| `IsPrinted`          | Boolean                                       | Whether the shipment has been printed
+| `IsDespatched`       | Boolean                                       | Whether the shipment is despatched
+| `IsDelivered`        | Boolean                                       | Whether the shipment has been delivered
+| `IsCancelled`        | Boolean                                       | Whether the shipment has been cancelled
