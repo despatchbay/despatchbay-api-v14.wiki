@@ -73,7 +73,7 @@ The `GetAddressByKey` type returns an address matching a specified [`AddressKey`
 
 ### GetAddressKeysByPostcode
 
-The `GetAddressyKeysByPostcode` method returns a list of address keys for a given postcode, each with a unstructured single-line string representation of the address. Each [`AddressKey`](#addresskeytype) can be subsequently fed into the [`GetAddressByKey`](#getaddressbykey) method in order to obtain a structured [`AddressType`](#addresstype) object.
+The `GetAddressyKeysByPostcode` method returns an array of [`AddressKeyType`](#addresskeytype) objects for a given postcode, each with a unstructured single-line string representation of the address. Each [`AddressKeyType.Key`](#addresskeytype) can subsequently be passed into the [`GetAddressByKey`](#getaddressbykey) method in order to obtain a structured [`AddressType`](#addresstype) object which can be used in conjunction with the [Shipping Service](../Shipping-Service).
 
 ```wsdl
 <message name="GetAddressKeysByPostcodeRequest">
@@ -103,9 +103,37 @@ The `GetAddressyKeysByPostcode` method returns a list of address keys for a give
 * [AddressType](#addresstype)
 * [AddressKeyType](#addresskeytype)
 
+### AddressType
+
+The `AddressType` object represents a postal address. Addresses returned by the Addressing Service are always UK addresses ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code `GB`)
+
+```wsdl
+<xsd:complexType name="AddressType">
+  <xsd:all>
+    <xsd:element name="CompanyName" type="xsd:string" minOccurs="0" maxOccurs="1"/>
+    <xsd:element name="Street" type="xsd:string" minOccurs="1" maxOccurs="1"/>
+    <xsd:element name="Locality" type="xsd:string" minOccurs="0" maxOccurs="1"/>
+    <xsd:element name="TownCity" type="xsd:string" minOccurs="1" maxOccurs="1"/>
+    <xsd:element name="County" type="xsd:string" minOccurs="0" maxOccurs="1"/>
+    <xsd:element name="PostalCode" type="xsd:string" minOccurs="1" maxOccurs="1"/>
+    <xsd:element name="CountryCode" type="xsd:string" minOccurs="1" maxOccurs="1"/>
+  </xsd:all>
+</xsd:complexType>
+```
+
+| Element Name     | Type   | Description
+| ---------------- | ------ | -------------------------------
+| `CompanyName`    | String | Company/Organisation name
+| `Street`         | String | First line of street address
+| `Locality`       | String | Second line of street address
+| `TownCity`       | String | Town or city name
+| `County`         | String | County
+| `PostalCode`     | String | Postcode
+| `CountryCode`    | String | [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code. Always `GB` for addresses returned by the Addressing Service
+
 ### AddressKeyType
 ```wsdl
-<xsd:complexType name="AccountType">
+<xsd:complexType name="AddressKeyType">
   <xsd:all>
     <xsd:element name="Key" type="xsd:string"/>
     <xsd:element name="Address" type="xsd:string"/>
@@ -114,6 +142,6 @@ The `GetAddressyKeysByPostcode` method returns a list of address keys for a give
 ```
 
 | Element Name | Type    | Description
-| ------------ | ------- | -----------
-| `Key`        | String  | Unique key identifying the address. For use with [`GetAddressByKey`](#getaddressbykey)
-| `Address`    | String  | Single-line unstructured string representation of the address
+| ------------ | ------- | --------------------------------------------------------------------------------------
+| `Key`        | String  | Unique key identifying the address. For use with [`GetAddressByKey`](#getaddressbykey) <br> **Example:** `GU104AE1004`
+| `Address`    | String  | a single-line unstructured string representation of the address
