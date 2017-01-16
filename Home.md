@@ -7,7 +7,7 @@ The core messaging technology for the Despatch Bay API is [SOAP](https://en.wiki
 ## Authentication
 The web services are secured by means of [HTTP Basic Authentication](https://en.wikipedia.org/wiki/Basic_access_authentication). 
 
-Within the Despatch Bay API settings control panel it is possible to generate one or more sets of API credentials. A single set of API credentials consists of two tokens, an `apiuser` and an `apikey`. These tokens must be used as the values of `login` and `password` respectively when authenticating against the API. 
+Within the Despatch Bay API settings control panel ([despatchbay.com/account/api-integration](https://despatchbay.com/account/api-integration)) it is possible to generate one or more sets of API credentials. A single set of API credentials consists of two tokens, an `apiuser` and an `apikey`. These tokens must be used as the values of `login` and `password` respectively when authenticating against the API. 
 
 Example using the native PHP SoapClient
 
