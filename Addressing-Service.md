@@ -97,3 +97,23 @@ The `GetAddressyKeysByPostcode` method returns a list of address keys for a give
 | Input               | Output                                            |
 | ------------------- | ------------------------------------------------- |
 | (String) `postcode` | [`ArrayOfAddressKeyType`](#arrayofaddresskeytype) |
+
+## Types
+
+* [AddressType](#addresstype)
+* [AddressKeyType](#addresskeytype)
+
+### AddressKeyType
+```wsdl
+<xsd:complexType name="AccountType">
+  <xsd:all>
+    <xsd:element name="Key" type="xsd:string"/>
+    <xsd:element name="Address" type="xsd:string"/>
+  </xsd:all>
+</xsd:complexType>
+```
+
+| Element Name | Type    | Description
+| ------------ | ------- | -----------
+| `Key`        | String  | Unique key identifying the address. For use with [`GetAddressByKey`](#getaddressbykey)
+| `Address`    | String  | Single-line unstructured string representation of the address
