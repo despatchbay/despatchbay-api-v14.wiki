@@ -2,6 +2,8 @@ http://api.despatchbay.com/soap/v14/shipping?wsdl
 
 The Shipping Service lets you lookup which shipping services are available services to a given address, query current the status of existing shipments and add new shipments to the shipment queue.
 
+> **Note:** The Shipping API does not currently support downloading labels. If you require labels please see the [PDF Labels Web Service](https://cdn.despatchbay.com/files/documentation/despatch-bay-pdf-labels-web-service.pdf) documentation.
+
 ## Methods
 
 * [GetAvailableServices](#getavailableservices)
@@ -67,7 +69,9 @@ The `GetAvailableCollectionDates` method lists the possible collection dates for
 
 ### AddShipment
 
-The `AddShipment` method creates a new shipment in Despatch Bay
+The `AddShipment` method creates a new shipment in Despatch Bay.
+
+> **Note:** The Shipping API does not currently support downloading labels. If you require labels please see the [PDF Labels Web Service](https://cdn.despatchbay.com/files/documentation/despatch-bay-pdf-labels-web-service.pdf) documentation.
 
 ```wsdl
 <message name="AddShipmentRequest">
