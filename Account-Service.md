@@ -6,6 +6,7 @@ The Account Service returns some basic information relating to your account. Cur
 
 * [GetAccount](#getaccount)
 * [GetAccountBalance](#getaccountbalance)
+* [GetSenderAddresses](#getsenderaddresses)
 
 ### GetAccount
 
@@ -55,10 +56,37 @@ The `GetAccountBalance` method returns the account balance for the currently aut
 | --------- | ----------------------------------------- |
 | none      | [AccountBalanceType](#accountbalancetype) |
 
+### GetSenderAddresses
+
+The `GetSenderAddresses` method returns a list of sender addresses relating to the account.
+
+```wsdl
+<message name="GetSenderAddressesRequest"/>
+<message name="GetSenderAddressesResponse">
+  <part name="return" type="tns:ArrayOfSenderAddressType"/>
+</message>
+
+...
+
+<operation name="GetSenderAddresses">
+  <documentation>
+    Returns your currently active collection / sender addresses
+  </documentation>
+  <input message="tns:GetSenderAddressesRequest"/>
+  <output message="tns:GetSenderAddressesResponse"/>
+</operation>
+```
+
+| Input     | Output                                                |
+| --------- | ----------------------------------------------------- |
+| none      | [ArrayOfSenderAddressType](#arrayofsenderaddresstype) |
+
 ## Types
 
 * [AccountType](#accounttype)
 * [AccountBalanceType](#accountbalancetype)
+* [SenderAddressType](#senderaddresstype)
+* [ArrayOfSenderAddressType](#arrayofsenderaddresstype)
 
 ### AccountType
 ```wsdl
@@ -91,3 +119,24 @@ The `GetAccountBalance` method returns the account balance for the currently aut
 | ------------------ | ------------------- | -----------
 | `Balance`          | Float               | The current balance of credits on the account
 | `AvailableBalance` | Float               | The current available balance (taking into account any overdraft limit)
+
+### SenderAddressType
+```wsdl
+<xsd:complexType name="SenderAddressType">
+  <xsd:all>
+    <xsd:element name="SenderName" type="xsd:string" minOccurs="1" maxOccurs="1"/>
+    <xsd:element name="SenderTelephone" type="xsd:string" minOccurs="1" maxOccurs="1"/>
+    <xsd:element name="SenderEmail" type="xsd:string" minOccurs="1" maxOccurs="1"/>
+    <xsd:element name="SenderAddress" type="tns:AddressType" minOccurs="1" maxOccurs="1"/>
+    <xsd:element name="SenderAddressID" type="xsd:int" minOccurs="0" maxOccurs="1"/>
+  </xsd:all>
+</xsd:complexType>
+```
+
+| Element Name       | Type                        | Description
+| ------------------ | --------------------------- | -----------
+| `SenderName`       | String                      | Name of contact person
+| `SenderTelephone`  | String                      | Telephone number of contact person 
+| `SenderEmail`      | String                      | Email address of contact person
+| `SenderAddress`    | [AddressType](#addresstype) | Object representing the address
+| `SenderAddressID`  | Integer                     | The ID of this address
