@@ -145,3 +145,17 @@ The `AddressType` object represents a postal address. Addresses returned by the 
 | ------------ | ------- | --------------------------------------------------------------------------------------
 | `Key`        | String  | Unique key identifying the address. Keys can be passed into [`GetAddressByKey`](#getaddressbykey) to obtain a structured [`AddressType`](#addresstype) object. <br> **Example:** `GU104AE1004`
 | `Address`    | String  | a single-line unstructured string representation of the address
+
+### ArrayOfAddressKeyType
+
+`ArrayOfAddressKeyType` is an array of [`AddressKeyType`](#addresskeytype) objects
+
+```wsdl
+<xsd:complexType name="ArrayOfAddressKeyType">
+  <xsd:complexContent>
+    <xsd:restriction base="SOAP-ENC:Array">
+      <xsd:attribute ref="SOAP-ENC:arrayType" wsdl:arrayType="tns:AddressKeyType[]"/>
+    </xsd:restriction>
+  </xsd:complexContent>
+</xsd:complexType>
+```
