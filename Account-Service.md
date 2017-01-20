@@ -85,6 +85,7 @@ The `GetSenderAddresses` method returns a list of sender addresses relating to t
 
 * [AccountType](#accounttype)
 * [AccountBalanceType](#accountbalancetype)
+* [AddressType](#addresstype)
 * [SenderAddressType](#senderaddresstype)
 * [ArrayOfSenderAddressType](#arrayofsenderaddresstype)
 
@@ -120,6 +121,34 @@ The `GetSenderAddresses` method returns a list of sender addresses relating to t
 | `Balance`          | Float               | The current balance of credits on the account
 | `AvailableBalance` | Float               | The current available balance (taking into account any overdraft limit)
 
+### AddressType
+
+The `AddressType` object represents a postal address. Addresses returned by [`GetSenderAddresses`](#getsenderaddresses) are always UK addresses ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code `GB`)
+
+```wsdl
+<xsd:complexType name="AddressType">
+  <xsd:all>
+    <xsd:element name="CompanyName" type="xsd:string" minOccurs="0" maxOccurs="1"/>
+    <xsd:element name="Street" type="xsd:string" minOccurs="1" maxOccurs="1"/>
+    <xsd:element name="Locality" type="xsd:string" minOccurs="0" maxOccurs="1"/>
+    <xsd:element name="TownCity" type="xsd:string" minOccurs="1" maxOccurs="1"/>
+    <xsd:element name="County" type="xsd:string" minOccurs="0" maxOccurs="1"/>
+    <xsd:element name="PostalCode" type="xsd:string" minOccurs="1" maxOccurs="1"/>
+    <xsd:element name="CountryCode" type="xsd:string" minOccurs="1" maxOccurs="1"/>
+  </xsd:all>
+</xsd:complexType>
+```
+
+| Element Name     | Type   | Description
+| ---------------- | ------ | -------------------------------
+| `CompanyName`    | String | Company/Organisation name
+| `Street`         | String | First line of street address
+| `Locality`       | String | Second line of street address
+| `TownCity`       | String | Town or city name
+| `County`         | String | County
+| `PostalCode`     | String | Postcode
+| `CountryCode`    | String | [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code. Always `GB` for addresses returned by [`GetSenderAddresses`](#getsenderaddresses)
+
 ### SenderAddressType
 ```wsdl
 <xsd:complexType name="SenderAddressType">
@@ -140,3 +169,17 @@ The `GetSenderAddresses` method returns a list of sender addresses relating to t
 | `SenderEmail`      | String                      | Email address of contact person
 | `SenderAddress`    | [AddressType](#addresstype) | Object representing the address
 | `SenderAddressID`  | Integer                     | The ID of this address
+
+### ArrayOfSenderAddressType
+
+`ArrayOfSenderAddressType` is an array of [`SenderAddressType`](#senderaddresstype) objects
+
+```wsdl
+<xsd:complexType name="ArrayOfSenderAddressType">
+  <xsd:complexContent>
+    <xsd:restriction base="SOAP-ENC:Array">
+      <xsd:attribute ref="SOAP-ENC:arrayType" wsdl:arrayType="tns:SenderAddressType[]"/>
+    </xsd:restriction>
+  </xsd:complexContent>
+</xsd:complexType>
+```
