@@ -33,7 +33,7 @@ None of the services currently support returning rate limiting headers so your a
 | ---------- | ------ | ------------ |
 | Account    | 1 hour | 60           |
 | Addressing | 1 min  | 2            |
-| Shipping   | 1 sec  | 1            |
+| Shipping   | 1 min  | 60           |
 | Tracking   | 1 min  | 10           |
 
 > **Note:** If you would like to discuss increased rate limits with us, please get in touch. We will assess requests for increased limits on a case by case basis.
