@@ -445,8 +445,6 @@ The `ShipmentReturnType` object represents a shipment within Despatch Bay
 | `ServiceID`          | Integer                                       | The service ID
 | `Parcels`            | [ArrayOfParcelType](#arrayofparceltype)       | An array of parcels
 | `ClientReference`    | String                                        | Your own reference for the shipment
-| `CollectionDate`     | [`CollectionDateType`](#collectiondatetype)   | The requested collection date
-| `SenderAddress`      | [`SenderAddressType`](#collectiondatetype)    | The address of the sender
 | `RecipientAddress`   | [`RecipientAddressType`](#collectiondatetype) | The address of the recipient
 | `IsFollowed`         | Boolean                                       | Whether the shipment is followed
 | `IsPrinted`          | Boolean                                       | Whether the shipment has been printed
