@@ -411,7 +411,7 @@ The `ShipmentRequestType` object represents a shipment you intend to create
 | Element Name         | Type                                          | Description
 | -------------------- | --------------------------------------------- | -----------
 | `ServiceID`          | Integer                                       | ID of the service you wish to use
-| `Parcels`            | [`ArrayOfServiceType`](#arrayofservicetype)   | An array of parcels
+| `Parcels`            | [ArrayOfParcelType](#arrayofparceltype)       | An array of parcels
 | `ClientReference`    | String                                        | Your own reference for the shipment
 | `CollectionDate`     | [`CollectionDateType`](#collectiondatetype)   | Your required collection date
 | `SenderAddress`      | [`SenderAddressType`](#collectiondatetype)    | The address of the sender
@@ -443,7 +443,7 @@ The `ShipmentReturnType` object represents a shipment within Despatch Bay
 | -------------------- | --------------------------------------------- | -----------
 | `ShipmentID`         | String                                        | The Despatch Bay shipment ID
 | `ServiceID`          | Integer                                       | The service ID
-| `Parcels`            | [`ArrayOfServiceType`](#arrayofservicetype)   | An array of parcels
+| `Parcels`            | [ArrayOfParcelType](#arrayofparceltype)       | An array of parcels
 | `ClientReference`    | String                                        | Your own reference for the shipment
 | `CollectionDate`     | [`CollectionDateType`](#collectiondatetype)   | The requested collection date
 | `SenderAddress`      | [`SenderAddressType`](#collectiondatetype)    | The address of the sender
