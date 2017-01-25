@@ -408,15 +408,15 @@ The `ShipmentRequestType` object represents a shipment you intend to create
 </xsd:complexType>
 ```
 
-| Element Name         | Type                                          | Description
-| -------------------- | --------------------------------------------- | -----------
-| `ServiceID`          | Integer                                       | ID of the service you wish to use
-| `Parcels`            | [ArrayOfParcelType](#arrayofparceltype)       | An array of parcels
-| `ClientReference`    | String                                        | Your own reference for the shipment
-| `CollectionDate`     | [`CollectionDateType`](#collectiondatetype)   | Your required collection date
-| `SenderAddress`      | [`SenderAddressType`](#collectiondatetype)    | The address of the sender
-| `RecipientAddress`   | [`RecipientAddressType`](#collectiondatetype) | The address of the recipient
-| `FollowShipment`     | Boolean                                       | Follow the shipment on the Despatch Bay dashboard
+| Element Name         | Type                                            | Description
+| -------------------- | ----------------------------------------------- | -----------
+| `ServiceID`          | Integer                                         | ID of the service you wish to use
+| `Parcels`            | [ArrayOfParcelType](#arrayofparceltype)         | An array of parcels
+| `ClientReference`    | String                                          | Your own reference for the shipment
+| `CollectionDate`     | [`CollectionDateType`](#collectiondatetype)     | Your required collection date
+| `SenderAddress`      | [`SenderAddressType`](#senderaddresstype)       | The address of the sender
+| `RecipientAddress`   | [`RecipientAddressType`](#recipientaddresstype) | The address of the recipient
+| `FollowShipment`     | Boolean                                         | Follow the shipment on the Despatch Bay dashboard
 
 ### ShipmentReturnType
 
@@ -439,15 +439,15 @@ The `ShipmentReturnType` object represents a shipment within Despatch Bay
 </xsd:complexType>
 ```
 
-| Element Name         | Type                                          | Description
-| -------------------- | --------------------------------------------- | -----------
-| `ShipmentID`         | String                                        | The Despatch Bay shipment ID
-| `ServiceID`          | Integer                                       | The service ID
-| `Parcels`            | [ArrayOfParcelType](#arrayofparceltype)       | An array of parcels
-| `ClientReference`    | String                                        | Your own reference for the shipment
-| `RecipientAddress`   | [`RecipientAddressType`](#collectiondatetype) | The address of the recipient
-| `IsFollowed`         | Boolean                                       | Whether the shipment is followed
-| `IsPrinted`          | Boolean                                       | Whether the shipment has been printed
-| `IsDespatched`       | Boolean                                       | Whether the shipment is despatched
-| `IsDelivered`        | Boolean                                       | Whether the shipment has been delivered
-| `IsCancelled`        | Boolean                                       | Whether the shipment has been cancelled
+| Element Name         | Type                                            | Description
+| -------------------- | ----------------------------------------------- | -----------
+| `ShipmentID`         | String                                          | The Despatch Bay shipment ID
+| `ServiceID`          | Integer                                         | The service ID
+| `Parcels`            | [ArrayOfParcelType](#arrayofparceltype)         | An array of parcels
+| `ClientReference`    | String                                          | Your own reference for the shipment
+| `RecipientAddress`   | [`RecipientAddressType`](#recipientaddresstype) | The address of the recipient
+| `IsFollowed`         | Boolean                                         | Whether the shipment is followed
+| `IsPrinted`          | Boolean                                         | Whether the shipment has been printed
+| `IsDespatched`       | Boolean                                         | Whether the shipment is despatched
+| `IsDelivered`        | Boolean                                         | Whether the shipment has been delivered
+| `IsCancelled`        | Boolean                                         | Whether the shipment has been cancelled
