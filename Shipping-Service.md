@@ -410,13 +410,13 @@ The `ShipmentRequestType` object represents a shipment you intend to create
 
 | Element Name         | Type                                            | Description
 | -------------------- | ----------------------------------------------- | -----------
-| `ServiceID`          | Integer                                         | ID of the service you wish to use
-| `Parcels`            | [ArrayOfParcelType](#arrayofparceltype)         | An array of parcels
-| `ClientReference`    | String                                          | Your own reference for the shipment
+| `ServiceID`          | Integer                                         | ID of the service you wish to use (optional)
+| `Parcels`            | [`ArrayOfParcelType`](#arrayofparceltype)       | An array of parcels
+| `ClientReference`    | String                                          | Your own reference for the shipment (optional)
 | `CollectionDate`     | [`CollectionDateType`](#collectiondatetype)     | Your required collection date
 | `SenderAddress`      | [`SenderAddressType`](#senderaddresstype)       | The address of the sender
 | `RecipientAddress`   | [`RecipientAddressType`](#recipientaddresstype) | The address of the recipient
-| `FollowShipment`     | Boolean                                         | Follow the shipment on the Despatch Bay dashboard
+| `FollowShipment`     | Boolean                                         | Follow the shipment on the Despatch Bay dashboard (optional)
 
 ### ShipmentReturnType
 
