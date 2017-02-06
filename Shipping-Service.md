@@ -35,6 +35,8 @@ The `GetAvailableServices` method returns a list of shipping services which are 
 </operation>
 ```
 
+> **Note:** Certain elements of the [`ShipmentRequestType`](#shipmentrequesttype) are irrelevant for use in this call. The values of `ServiceID`, `ClientReference` and `FollowShipment` should be null
+
 | Input                                       | Output                                    |
 | ------------------------------------------- | ----------------------------------------- |
 | [`ShipmentRequestType`](#shipmentrequesttype) | [`ArrayOfServiceType`](#arrayofservicetype) |
@@ -93,6 +95,8 @@ The `AddShipment` method creates a new shipment in Despatch Bay.
 | Input                                         | Output                |
 | --------------------------------------------- | --------------------- |
 | [`ShipmentRequestType`](#shipmentrequesttype) | (String) `ShipmentID` |
+
+> **Note:** The ServiceID element of [`ShipmentRequestType`](#shipmentrequesttype) is mandatory for this call. A valid service ID must be passed. 
 
 ### GetShipment
 
