@@ -1,10 +1,10 @@
 # Despatch Bay SOAP API v14 #
 
+> **Important:** Please note that version 14 has been superseded by version 15. This documentation is provided for the benefit of existing users of the v14 API. If you are building a new integration please consult the [v15 API documentation](https://github.com/despatchbay/despatchbay-api-v15/wiki)
+
 To access and manage your Despatch Bay (www.despatchbay.com) account using the Despatch Bay API, you build a client application that connects to one or more of the provided web services. While each service can be used independently, most real-world scenarios require that a client application uses multiple services.
 
 The core messaging technology for the Despatch Bay API is [SOAP](https://en.wikipedia.org/wiki/SOAP), which is an XML and HTTP-based protocol supported by most programming languages and frameworks. 
-
-> In addition to this SOAP API is there is an HTTP API for retrieving label PDFs [PDF Labels API 1.0.1](https://cdn.despatchbay.com/files/documentation/despatch-bay-pdf-labels-web-service.pdf)
 
 ## Authentication
 The web services are secured by means of [HTTP Basic Authentication](https://en.wikipedia.org/wiki/Basic_access_authentication). 
